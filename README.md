@@ -30,7 +30,7 @@ For ranking or PR/ROC analyses, use the raw `score` column rather than the hard 
 # Install Git LFS once (Ubuntu/Debian: sudo apt install git-lfs)
 git lfs install
 
-git clone https://github.com/ximenahan/GBactPro_v1.git GBactpro
+git clone https://github.com/ximenahan/GBactPro.git GBactpro
 cd GBactpro
 # If weights look like tiny text pointers instead of ~127 MB files:
 #   git lfs pull
@@ -46,7 +46,7 @@ conda activate gbactpro
 **Easiest:** pull the pre-built image from GitHub Container Registry (built by CI):
 
 ```bash
-git clone https://github.com/ximenahan/GBactPro_v1.git GBactpro
+git clone https://github.com/ximenahan/GBactPro.git GBactpro
 cd GBactpro
 mkdir -p results
 
