@@ -2,7 +2,7 @@
 
 **Bacterial promoter prediction from short DNA windows (binary classification).**
 
-GBactpro scores whether a fixed-length DNA sequence is a promoter. Version 1 ships the best short-segment setting from the paper (**Type 1 / setting 1**: Minus35 + Spacer + Minus10) as a ready-to-run CLI, plus a cleaned E. coli genome-wide reproduction pipeline.
+GBactpro scores whether a fixed-length DNA sequence is a promoter. Version 1 ships the best short-segment setting from the paper (**Type 1 / setting 1**: Minus35 + Spacer + Minus10) as a ready-to-run CLI, a cleaned E. coli genome-wide reproduction pipeline, and the **43-species PAS + Type 1 datasets** used to train that model.
 
 ---
 
@@ -116,6 +116,20 @@ Do not mix them: the genome-scan checkpoint is a related but distinct Type 1 var
 
 ---
 
+## Released datasets (43 species)
+
+See [`data/README.md`](data/README.md). Files are under MIT; they are optional for running the predict CLI.
+
+| Path | What it is |
+|------|------------|
+| [`data/pas/`](data/pas/) | PAS promoter-architecture tables (TSS, −35/−10 coordinates, `Dis`, gene fields) for 43 species |
+| [`data/type1_35s10/`](data/type1_35s10/) | Constructed Type 1 FASTA (`Minus35 + Spacer + Minus10`), 75/25 split, genomic random negatives at 1:10 |
+| [`data/species_43.tsv`](data/species_43.tsv) | Species index with accessions and sequence counts |
+
+PAS tables are the scanner output that dataset construction starts from. Type 1 FASTA is the window format scored by `gbactpro_predict.py`.
+
+---
+
 ## Reproducing paper genome-wide analysis
 
 See [`paper/genome_wide/README.md`](paper/genome_wide/README.md).
@@ -139,6 +153,7 @@ GBactpro/
 ├── scripts/encode.py             # shared one-hot / pad
 ├── models/                       # TensorFlow SavedModels + metadata.json
 ├── example/                      # example input FASTA + output TSV
+├── data/                         # 43-species PAS tables + Type 1 FASTA
 ├── paper/genome_wide/            # E. coli scan + evaluation pipeline
 ├── environment.yml
 ├── setup.sh / test.sh
@@ -166,7 +181,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## Versioning / releases
 
-Current release (`VERSION` = 1.0.0) includes the fixed-length predict CLI **and** the `paper/genome_wide` reproduce pipeline (`--quick` / `--full`).
+Current release (`VERSION` = 1.0.0) includes the fixed-length predict CLI, the `paper/genome_wide` reproduce pipeline (`--quick` / `--full`), and the 43-species datasets under `data/`.
 
 Repo version string: [`VERSION`](VERSION). Model provenance is recorded in each `models/*/metadata.json`.
 
